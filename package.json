@@ -1,0 +1,105 @@
+{
+  "name": "line-lens",
+  "displayName": "Line Lens",
+  "description": "读取代码、文本和 PDF，并在编辑器底部逐行展示内容",
+  "version": "1.0.0",
+  "publisher": "YicoFighting",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YicoFighting/Line-Lens.git"
+  },
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "reader",
+    "file-preview",
+    "line-preview",
+    "statusbar",
+    "pdf"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "lineLens",
+          "title": "Line Lens",
+          "icon": "$(book)"
+        }
+      ]
+    },
+    "views": {
+      "lineLens": [
+        {
+          "type": "webview",
+          "id": "lineLens.panel",
+          "name": "Line Lens"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "lineLens.openFolder",
+        "title": "Line Lens: 选择文件夹",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "lineLens.readFile",
+        "title": "Line Lens: 读取文件"
+      },
+      {
+        "command": "lineLens.previousLine",
+        "title": "Line Lens: 上一行"
+      },
+      {
+        "command": "lineLens.nextLine",
+        "title": "Line Lens: 下一行"
+      },
+      {
+        "command": "lineLens.jumpLine",
+        "title": "Line Lens: 跳转到行"
+      },
+      {
+        "command": "lineLens.scrollLineLeft",
+        "title": "Line Lens: 向左滑动行内容"
+      },
+      {
+        "command": "lineLens.scrollLineRight",
+        "title": "Line Lens: 向右滑动行内容"
+      },
+      {
+        "command": "lineLens.toggleLinePreview",
+        "title": "Line Lens: 显示/隐藏行内容"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "lineLens.toggleLinePreview",
+        "key": "alt+s",
+        "when": "lineLens.linePreviewReady"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "esbuild src/extension.ts --bundle --minify --outfile=out/extension.js --external:vscode --external:canvas --platform=node --format=cjs --target=node16",
+    "typecheck": "tsc -p ./ --noEmit",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.28.1",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^2.16.105"
+  }
+}
